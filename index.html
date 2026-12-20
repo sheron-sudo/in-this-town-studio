@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0718">
+  <title>In this town… Video Studio</title>
+  <meta name="description" content="Erzeugt 3 fertige „In this town…“-Story-Videos pro Klick — gratis, ohne Credits, direkt im Browser.">
+  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23150a2e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffe14d' font-family='Arial Black'%3EIT%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="top">
+      <div class="logo">
+        <span class="logo-title">IN THIS TOWN…</span>
+        <span class="logo-sub">Video Studio</span>
+      </div>
+      <span class="pill">100 % gratis</span>
+    </header>
+
+    <section class="hero">
+      <h1>3 fertige Story-Videos<br>pro Klick.</h1>
+      <p class="hero-sub">Vertikal <b>9:16</b> · ca. <b>25 s</b> · Titel, Text &amp; Hashtags · zum Herunterladen für TikTok, Shorts &amp; Instagram.</p>
+      <button id="btnGenerate" class="cta" type="button">▶ 3 Videos erzeugen</button>
+      <p class="cta-hint">Dauert ca. 1,5 Minuten · 1080×1920 · 30 fps · mit Musik &amp; Untertiteln</p>
+    </section>
+
+    <div id="notice" class="notice" hidden></div>
+
+    <details id="settings" class="card settings">
+      <summary>Einstellungen <span class="summary-sub">Gehirn · Bilder · Ton</span></summary>
+
+      <div class="field">
+        <h3>Gehirn für die Ideen</h3>
+        <div class="opts" id="brainOpts" role="radiogroup" aria-label="Gehirn">
+          <label class="opt"><input type="radio" name="brain" value="builtin" checked>
+            <span><b>Eingebaut</b><small>sofort, ohne Key, ohne Internet</small></span></label>
+          <label class="opt"><input type="radio" name="brain" value="openrouter">
+            <span><b>OpenRouter · Gratismodelle</b><small>einfachster KI-Weg: Anmeldung per E-Mail oder GitHub, keine Karte</small></span></label>
+          <label class="opt"><input type="radio" name="brain" value="groq">
+            <span><b>Groq · Gratis-Plan</b><small>zweiter KI-Weg: Anmeldung per E-Mail oder GitHub, keine Karte</small></span></label>
+          <label class="opt"><input type="radio" name="brain" value="pollinations">
+            <span><b>Pollinations KI</b><small>ohne Key · nur 1 Anfrage pro 45 s</small></span></label>
+        </div>
+
+        <div id="keyBoxOpenrouter" class="keybox" hidden>
+          <label class="keylabel" for="keyOpenrouter">OpenRouter-API-Key</label>
+          <div class="keyrow">
+            <input id="keyOpenrouter" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-v1-…">
+            <button type="button" class="mini" data-toggle="keyOpenrouter" aria-label="Key anzeigen">👁</button>
+          </div>
+          <div class="keyactions">
+            <button type="button" class="btn-soft" id="saveOpenrouter">Speichern</button>
+            <button type="button" class="btn-test" id="testOpenrouter">Key testen</button>
+            <button type="button" class="btn-ghost" id="delOpenrouter">Key löschen</button>
+          </div>
+          <p class="keystatus" id="statusOpenrouter"></p>
+          <ol class="howto">
+            <li>Öffne <a href="https://openrouter.ai/" target="_blank" rel="noopener">openrouter.ai</a> und tippe auf <b>Sign in</b>. Anmelden geht mit <b>E-Mail</b> oder <b>GitHub</b> – kein Google, keine Karte nötig.</li>
+            <li>Oben rechts auf dein Profil → <b>Settings</b> (oder direkt <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">openrouter.ai/settings/keys</a>) → <b>Keys</b> → <b>Create Key</b>.</li>
+            <li>Name z. B. „In this town“ eintippen, <b>Create</b> – der Key beginnt mit <code>sk-or-v1-…</code>. Kopiere ihn sofort (er wird nur einmal angezeigt).</li>
+            <li>Hier einfügen → <b>Speichern</b> → <b>Key testen</b> tippen. Der Key bleibt nur in diesem Browser und geht nur an OpenRouter.</li>
+          </ol>
+          <label class="keylabel" for="orModel" style="margin-top:12px">Modell (nur freie Modelle)</label>
+          <select id="orModel" class="modelselect" aria-label="OpenRouter-Modell">
+            <option value="openrouter/free">openrouter/free · Free Models Router (Standard)</option>
+          </select>
+          <p class="fine" id="orModelNote">Die Liste wird live von OpenRouter geladen und zeigt nur <code>:free</code>-Modelle (ca. 20 Anfragen/Minute, 50/Tag gratis). Klappt das gewählte Modell nicht, nimmt die App automatisch den Router <code>openrouter/free</code>.</p>
+        </div>
+
+        <div id="keyBoxGroq" class="keybox" hidden>
+          <label class="keylabel" for="keyGroq">Groq-API-Key</label>
+          <div class="keyrow">
+            <input id="keyGroq" type="password" autocomplete="off" spellcheck="false" placeholder="gsk_…">
+            <button type="button" class="mini" data-toggle="keyGroq" aria-label="Key anzeigen">👁</button>
+          </div>
+          <div class="keyactions">
+            <button type="button" class="btn-soft" id="saveGroq">Speichern</button>
+            <button type="button" class="btn-test" id="testGroq">Key testen</button>
+            <button type="button" class="btn-ghost" id="delGroq">Key löschen</button>
+          </div>
+          <p class="keystatus" id="statusGroq"></p>
+          <ol class="howto">
+            <li>Öffne <a href="https://console.groq.com/" target="_blank" rel="noopener">console.groq.com</a> und tippe auf <b>Sign up</b>. Anmelden geht mit <b>E-Mail</b> oder <b>GitHub</b> – kein Google, keine Karte.</li>
+            <li>Links im Menü auf <b>API Keys</b> (oder <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>) → <b>Create API Key</b>.</li>
+            <li>Namen z. B. „In this town“ eintippen und bestätigen – der Key beginnt mit <code>gsk_…</code>. Kopiere ihn sofort (er wird nur einmal angezeigt).</li>
+            <li>Hier einfügen → <b>Speichern</b> → <b>Key testen</b> tippen. Der Key bleibt nur in diesem Browser und geht nur an Groq.</li>
+          </ol>
+          <p class="fine">Groq ist kostenlos (Free-Plan, keine Karte). Die App holt die aktuellen Modelle automatisch mit deinem Key.</p>
+          <label class="keylabel" for="groqModel" style="margin-top:12px">Modell</label>
+          <select id="groqModel" class="modelselect" aria-label="Groq-Modell">
+            <option value="">Automatisch (empfohlen)</option>
+          </select>
+        </div>
+
+        <div id="keyBoxPollinations" class="keybox" hidden>
+          <p class="fine">Pollinations ist kostenlos und braucht keinen Key. Der Gratis-Zugang erlaubt derzeit aber nur <b>1 Text-Anfrage pro 45 Sekunden</b> – das kann also knapp 1 Minute dauern. Klappt es nicht, springen automatisch die eingebauten Ideen ein.</p>
+        </div>
+        <p class="fine"><b>Welcher Weg ist am einfachsten?</b> <b>OpenRouter</b>: Anmeldung mit E-Mail oder GitHub (kein Google, keine Karte), Key in 2 Minuten erstellt, Standard-Modell <code>openrouter/free</code> wählt automatisch ein aktuell freies Modell. <b>Groq</b> ist genauso gratis und schnell – gut als zweiter Weg oder Ausweichmöglichkeit. Wenn die KI nicht antwortet (Limit, kein Internet), nutzt die App automatisch die eingebauten Ideen (14 fertige Geschichten).</p>
+      </div>
+
+      <div class="field">
+        <h3>Bilder für die Szenen</h3>
+        <div class="opts" id="imageOpts" role="radiogroup" aria-label="Bilder">
+          <label class="opt"><input type="radio" name="imgmode" value="block" checked>
+            <span><b>Blockige Szenen</b><small>sofort, offline, ohne Limit</small></span></label>
+          <label class="opt"><input type="radio" name="imgmode" value="pollinations">
+            <span><b>KI-Bilder (Pollinations)</b><small>kostenlos, aber aktuell nur 1 Bild pro 45 s</small></span></label>
+        </div>
+        <p class="fine" id="imgNote">Blockige Szenen werden direkt im Browser gezeichnet (Roblox-Look: Himmel, Häuser, Figuren, Schild). Kein Warten, kein Limit. <b>KI-Bilder</b> probieren es bei Pollinations.ai: der Gratis-Zugang ist aktuell auf 1 Bild pro 45 Sekunden pro Internet-Anschluss begrenzt (7 Szenen = ca. 5 Minuten pro Video). Klappt ein Bild nicht, wird automatisch die Block-Szene genommen.</p>
+
+        <div class="uploadrow">
+          <label class="keylabel" for="ownImage">Eigenes Bild als Szene 1 (optional)</label>
+          <div class="uploadcontrols">
+            <select id="ownImageVideo" aria-label="Für welches Video">
+              <option value="1">für Video 1</option>
+              <option value="2">für Video 2</option>
+              <option value="3">für Video 3</option>
+            </select>
+            <label class="btn-soft filebtn">Bild wählen<input id="ownImage" type="file" accept="image/*" hidden></label>
+          </div>
+          <p class="fine" id="ownImageStatus">Kein eigenes Bild gewählt.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <h3>Ton &amp; Länge</h3>
+        <div class="row2">
+          <label class="stacklabel">Musik
+            <select id="musicStyle">
+              <option value="trap" selected>Trap Beat</option>
+              <option value="pop">Pop Synth</option>
+              <option value="lofi">Lo-fi Chill</option>
+              <option value="none">Keine Musik</option>
+            </select>
+          </label>
+          <label class="stacklabel">Länge
+            <select id="videoLength">
+              <option value="20">ca. 20 s</option>
+              <option value="25" selected>ca. 25 s</option>
+              <option value="30">ca. 30 s</option>
+            </select>
+          </label>
+        </div>
+        <p class="fine">Die Musik wird im Browser erzeugt und direkt ins Video aufgenommen. Die Untertitel sind eingebrannt. Eine Sprecherstimme nimmt der Browser nicht mit auf – wenn du willst, sprich den Text in TikTok/Instagram selbst drüber.</p>
+      </div>
+    </details>
+
+    <section id="progressPanel" class="card progress-panel" hidden>
+      <div class="progress-head">
+        <span class="rec-dot" id="recDot"></span>
+        <span id="progressTitle">Los geht’s…</span>
+      </div>
+      <div class="preview-wrap" id="previewWrap">
+        <canvas id="liveCanvas" width="1080" height="1920"></canvas>
+      </div>
+      <div class="bar"><div class="bar-fill" id="progressBar"></div></div>
+      <div class="progress-row">
+        <span id="progressPct">0 %</span>
+        <span id="progressEta">noch ca. …</span>
+      </div>
+      <ul class="steps" id="progressSteps">
+        <li data-i="0"><span>Video 1</span><em>wartet</em></li>
+        <li data-i="1"><span>Video 2</span><em>wartet</em></li>
+        <li data-i="2"><span>Video 3</span><em>wartet</em></li>
+      </ul>
+      <button id="btnCancel" class="btn-ghost wide" type="button">Abbrechen</button>
+      <p class="fine">Tab bitte offen lassen – die Aufnahme läuft in Echtzeit (deshalb ca. 25 s pro Video).</p>
+    </section>
+
+    <section id="results" class="results" aria-live="polite"></section>
+
+    <section class="honest card">
+      <h3>Ganz ehrlich</h3>
+      <p>Ein echtes KI-Video-Modell (Veo, Sora, Kling) kostet immer Geld oder Credits – etwas unbegrenzt Gratis-Video gibt es nicht. Deshalb baut diese App die Videos selbst: Story-Ideen (eingebaut oder mit deinem kostenlosen KI-Key), Szenenbilder, Animation, Untertitel und Musik werden im Browser erzeugt und mit der Browser-Recorder-Funktion als echte Videodatei aufgenommen. Kein Server, keine Anmeldung, keine Credits.</p>
+    </section>
+
+    <footer class="foot">
+      <p>Alles läuft in deinem Browser. KI-Keys bleiben lokal (localStorage) und gehen nur an den jeweiligen Anbieter. <span id="formatInfo"></span></p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="stories.js?v=1"></script>
+  <script src="scenes.js?v=1"></script>
+  <script src="audio.js?v=1"></script>
+  <script src="brain.js?v=1"></script>
+  <script src="render.js?v=1"></script>
+  <script src="fix-webm-duration.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
