@@ -54,16 +54,16 @@
     },
     {
       id: 'redshoes', rule: 'In this town, never wear red shoes.',
-      title: 'In this town, red shoes are forbidden 👟',
+      title: 'In this town, red shoes are forbidden 👠',
       description: 'The shoes were on sale. Now the whole town is watching your feet. Was the swap fast enough?',
       tags: ['#inittown', '#roblox', '#storytime', '#weirdrules', '#shoes', '#fashion', '#shorts', '#fyp', '#viral', '#aivideo', '#mystery', '#trending'],
       scenes: [
-        { text: 'Red shoes are forbidden here.', spec: { place: 'shop', time: 'day', prop: '👟', chars: 1 }, prompt: 'blocky shoe shop with a glowing red sneaker in the window and a warning sign, sunny day' },
-        { text: 'But they look so good.', spec: { place: 'shop', time: 'day', prop: '👟', chars: 1 }, prompt: 'blocky character holding up shiny red sneakers in a shoe shop, sparkles, sunny day' },
-        { text: 'You put them on.', spec: { place: 'street', time: 'sunset', prop: '👟', chars: 1 }, prompt: 'blocky character walking proudly in bright red sneakers down a sunset street' },
+        { text: 'Red shoes are forbidden here.', spec: { place: 'shop', time: 'day', prop: '👠', chars: 1 }, prompt: 'blocky shoe shop with a glowing red sneaker in the window and a warning sign, sunny day' },
+        { text: 'But they look so good.', spec: { place: 'shop', time: 'day', prop: '👠', chars: 1 }, prompt: 'blocky character holding up shiny red sneakers in a shoe shop, sparkles, sunny day' },
+        { text: 'You put them on.', spec: { place: 'street', time: 'sunset', prop: '👠', chars: 1 }, prompt: 'blocky character walking proudly in bright red sneakers down a sunset street' },
         { text: 'Birds start following you.', spec: { place: 'park', time: 'day', prop: '🐦', chars: 1 }, prompt: 'flock of blocky birds flying behind a cube character in red shoes through a sunny park' },
         { text: 'The mayor appears.', spec: { place: 'square', time: 'sunset', prop: '🎩', chars: 2 }, prompt: 'blocky mayor with a top hat pointing at red sneakers in a sunset town square, serious face' },
-        { text: 'Take them off. Now.', spec: { place: 'square', time: 'sunset', prop: '👟', chars: 1 }, prompt: 'blocky character quickly pulling off red sneakers in a sunset town square, mayor watching' },
+        { text: 'Take them off. Now.', spec: { place: 'square', time: 'sunset', prop: '👠', chars: 1 }, prompt: 'blocky character quickly pulling off red sneakers in a sunset town square, mayor watching' },
         { text: 'You swap them for socks.', spec: { place: 'street', time: 'day', prop: '🧦', chars: 1 }, prompt: 'happy blocky character in striped socks holding red shoes far away, sunny street' }
       ]
     },
@@ -143,18 +143,18 @@
       ]
     },
     {
-      id: 'blackcar', rule: 'In this town, always wave at the black car.',
-      title: 'In this town, always wave at the black car 🚙',
-      description: 'Every kid waves when the black car drives by. You did not. The car stopped right next to you.',
-      tags: ['#inittown', '#roblox', '#storytime', '#weirdrules', '#car', '#mystery', '#shorts', '#fyp', '#viral', '#aivideo', '#mayor', '#trending'],
+      id: 'yellowtaxi', rule: 'In this town, always wave at the yellow taxi.',
+      title: 'In this town, always wave at the yellow taxi 🚕',
+      description: 'Every kid waves when the yellow taxi drives by. You did not. It stopped right next to you.',
+      tags: ['#inittown', '#roblox', '#storytime', '#weirdrules', '#taxi', '#mystery', '#shorts', '#fyp', '#viral', '#aivideo', '#mayor', '#trending'],
       scenes: [
-        { text: 'Always wave at the black car.', spec: { place: 'street', time: 'day', prop: '🚙', chars: 1 }, prompt: 'black blocky car driving down a sunny blocky town street, cube houses and trees' },
-        { text: 'Every kid waves. You do not.', spec: { place: 'street', time: 'day', prop: '😎', chars: 3 }, prompt: 'three blocky kids waving on a sidewalk, one cool cube character with arms crossed, black car driving by' },
-        { text: 'The car stops.', spec: { place: 'street', time: 'day', prop: '🛑', chars: 1 }, prompt: 'black blocky car stopped on a sunny street, a cube character standing alone next to it, tense moment' },
+        { text: 'Always wave at the yellow taxi.', spec: { place: 'street', time: 'day', prop: '🚕', chars: 1 }, prompt: 'yellow blocky taxi driving down a sunny blocky town street, cube houses and trees' },
+        { text: 'Every kid waves. You do not.', spec: { place: 'street', time: 'day', prop: '😎', chars: 3 }, prompt: 'three blocky kids waving on a sidewalk, one cool cube character with arms crossed, yellow taxi driving by' },
+        { text: 'The taxi stops.', spec: { place: 'street', time: 'day', prop: '🛑', chars: 1 }, prompt: 'yellow blocky taxi stopped on a sunny street, a cube character standing alone next to it, tense moment' },
         { text: 'The window rolls down.', spec: { place: 'street', time: 'day', prop: '🪟', chars: 1 }, prompt: 'blocky car window rolling down, a small character peeking in, sunny street, close view' },
-        { text: 'The driver is the mayor.', spec: { place: 'street', time: 'day', prop: '🎩', chars: 2 }, prompt: 'blocky mayor with a top hat smiling from inside a black car, character outside surprised, sunny street' },
+        { text: 'The driver is the mayor.', spec: { place: 'street', time: 'day', prop: '🎩', chars: 2 }, prompt: 'blocky mayor with a top hat smiling from inside a yellow taxi, character outside surprised, sunny street' },
         { text: 'He hands you a golden ticket.', spec: { place: 'street', time: 'day', prop: '🎫', chars: 2 }, prompt: 'blocky mayor giving a glowing golden ticket to a cube character through a car window, sunny street' },
-        { text: 'Now you wave at every car.', spec: { place: 'street', time: 'day', prop: '👋', chars: 1 }, prompt: 'happy blocky character waving at every passing car on a sunny blocky town street' }
+        { text: 'Now you wave at every taxi.', spec: { place: 'street', time: 'day', prop: '👋', chars: 1 }, prompt: 'happy blocky character waving at every passing yellow taxi on a sunny blocky town street' }
       ]
     },
     {
